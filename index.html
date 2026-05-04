@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcher Fisch bist du?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #a0e7ff, #0077b6);
+            color: #003049;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background-color: #00b4d8;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0096c7;
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        img {
+            margin-top: 20px;
+            width: 300px;
+            border-radius: 12px;
+        }
+
+        .gallery img {
+            width: 120px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🐟 Welcher Fisch bist du? 🐟</h1>
+
+<input type="text" id="nameInput" placeholder="Gib deinen Vornamen ein">
+<br>
+<button onclick="getFish()">Fisch finden</button>
+
+<div id="result"></div>
+<img id="fishImage" src="" alt="">
+
+<h2>Unsere Fisch-Galerie</h2>
+<div class="gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Clown_fish_in_the_Andaman_Coral_Reef.jpg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Blue_tang_fish.jpg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Salmo_salar.jpg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Great_white_shark.jpg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Goldfish3.jpg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Pterophyllum_scalare.jpg">
+</div>
+
+<script>
+function getFish() {
+    const name = document.getElementById("nameInput").value;
+
+    if (!name) {
+        alert("Bitte gib deinen Namen ein!");
+        return;
+    }
+
+    const fishes = [
+        {
+            name: "Clownfisch 🤡",
+            img: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Clown_fish_in_the_Andaman_Coral_Reef.jpg"
+        },
+        {
+            name: "Hai 🦈",
+            img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Great_white_shark.jpg"
+        },
+        {
+            name: "Goldfisch 🟠",
+            img: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Goldfish3.jpg"
+        },
+        {
+            name: "Lachs 🐟",
+            img: "https://upload.wikimedia.org/wikipedia/commons/5/56/Salmo_salar.jpg"
+        },
+        {
+            name: "Skalar 🐠",
+            img: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Pterophyllum_scalare.jpg"
+        },
+        {
+            name: "Doktorfisch 🔵",
+            img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Blue_tang_fish.jpg"
+        }
+    ];
+
+    // einfacher "Pseudo-Zufall" basierend auf Name
+    let index = name.length % fishes.length;
+    let fish = fishes[index];
+
+    document.getElementById("result").innerText = 
+        name + ", du bist ein " + fish.name + "!";
+
+    document.getElementById("fishImage").src = fish.img;
+}
+</script>
+
+</body>
+</html>
